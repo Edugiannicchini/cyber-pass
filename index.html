@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard | Analisador & Gerador de Hash</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1><span>&gt;_</span> CyberGuard Vault</h1>
+            <p>Análise de entropia, geração segura e criptografia SHA-256 client-side</p>
+        </header>
+
+        <!-- Seção 1: Analisador de Senha -->
+        <section class="card">
+            <h2>1. Analisador de Força</h2>
+            <div class="input-group">
+                <input type="password" id="passwordInput" placeholder="Digite uma senha para testar..." autocomplete="off">
+                <button type="button" id="toggleVisibility" title="Mostrar/Ocultar">👁️</button>
+            </div>
+
+            <div class="strength-meter">
+                <div class="bar" id="strengthBar"></div>
+            </div>
+            <div class="strength-info">
+                <span id="strengthText">Força: Aguardando...</span>
+                <span id="crackTime">Tempo para quebra: —</span>
+            </div>
+
+            <ul class="checklist" id="checklist">
+                <li id="req-length">Mínimo de 8 caracteres</li>
+                <li id="req-upper">Letra maiúscula (A-Z)</li>
+                <li id="req-lower">Letra minúscula (a-z)</li>
+                <li id="req-number">Número (0-9)</li>
+                <li id="req-symbol">Caractere especial (!@#$...)</li>
+            </ul>
+        </section>
+
+        <!-- Seção 2: Gerador de Senha -->
+        <section class="card">
+            <h2>2. Gerador de Senha Forte</h2>
+            <div class="input-group">
+                <input type="text" id="generatedPassword" readonly placeholder="Clique em gerar...">
+                <button type="button" id="copyPassBtn" class="btn-secondary">Copiar</button>
+            </div>
+
+            <div class="controls">
+                <label>Tamanho: <span id="lengthVal">16</span></label>
+                <input type="range" id="lengthSlider" min="8" max="32" value="16">
+            </div>
+
+            <div class="checkboxes">
+                <label><input type="checkbox" id="incUpper" checked> Maiúsculas</label>
+                <label><input type="checkbox" id="incNumbers" checked> Números</label>
+                <label><input type="checkbox" id="incSymbols" checked> Símbolos</label>
+            </div>
+
+            <button type="button" id="generateBtn" class="btn-primary">Gerar Nova Senha</button>
+        </section>
+
+        <!-- Seção 3: Gerador SHA-256 -->
+        <section class="card">
+            <h2>3. Gerador de Hash (SHA-256)</h2>
+            <input type="text" id="hashInput" placeholder="Digite um texto para criptografar...">
+            <div class="hash-output-box">
+                <code id="hashOutput">O hash aparecerá aqui...</code>
+                <button type="button" id="copyHashBtn" class="btn-secondary">Copiar</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
